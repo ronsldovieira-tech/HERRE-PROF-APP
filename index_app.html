@@ -584,21 +584,18 @@ function salvarPersonalFight(dados){
 
 function adicionarPersonal(){
   let nome=document.getElementById("pfNome").value.trim();
-  let dia=document.getElementById("pfDia").value;
+  let dias=[...document.querySelectorAll('#pfDias input:checked')].map(c=>c.value); let dia=dias[0];
   let hora=document.getElementById("pfHora").value.trim();
 
-  if(!nome || !dia || !hora){
+  if(!nome || !dias.length || !hora){
     alert("Preencha aluno, dia e horário.");
     return;
   }
 
   let dados=carregarPersonalFight();
 
-  if(!dados[dia]) dados[dia]=[];
+  dias.forEach(d=>{ if(!dados[d]) dados[d]=[]; dados[d].push([hora,nome]); dados[d].sort((a,b)=>a[0].localeCompare(b[0])); });
 
-  dados[dia].push([hora,nome]);
-
-  dados[dia].sort((a,b)=>a[0].localeCompare(b[0]));
 
   salvarPersonalFight(dados);
 
@@ -670,13 +667,7 @@ function renderPersonal(d,btn){
 
       <input id="pfNome" placeholder="Nome do aluno">
 
-      <select id="pfDia">
-        <option value="SEGUNDA">SEGUNDA</option>
-        <option value="TERÇA">TERÇA</option>
-        <option value="QUARTA">QUARTA</option>
-        <option value="QUINTA">QUINTA</option>
-        <option value="SEXTA">SEXTA</option>
-      </select>
+     <div id="pfDias"><label><input type="checkbox" value="SEGUNDA"> SEG</label> <label><input type="checkbox" value="TERÇA"> TER</label> <label><input type="checkbox" value="QUARTA"> QUA</label> <label><input type="checkbox" value="QUINTA"> QUI</label> <label><input type="checkbox" value="SEXTA"> SEX</label></div>
 
       <input
         id="pfHora"
