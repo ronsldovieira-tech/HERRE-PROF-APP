@@ -682,16 +682,16 @@ function renderPersonal(d,btn){
       </button>
 
     </div>
-
+${["SEGUNDA","TERÇA","QUARTA","QUINTA","SEXTA"].map(dd=>{let arr2=dados[dd]||[];return `
     <div class="card">
 
-      <h3>📅 ${d}</h3>
+      <h3>📅 ${dd}</h3>
 
       ${
-        arr.length
+        arr2.length
         ?
         `<div class="schedule">
-          ${arr.map((x,i)=>`
+          ${arr2.map((x,i)=>`
 
             <div class="slot">
 
@@ -727,10 +727,10 @@ function renderPersonal(d,btn){
         </div>`
       }
 
-    </div>
+    </div>`;}).join("")}
   `;
 
-  document.getElementById("pfDia").value=d;
+  
 }
 
 
