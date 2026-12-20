@@ -169,7 +169,7 @@ const supabaseClient = window.supabase.createClient(
 <div class="card"><h3>Novo aluno</h3><input id="nome" placeholder="Nome do aluno">
 <select id="modal"><option>Boxe</option><option>Boxe Infantil</option><option>Jiu-Jitsu</option><option>Funcional</option><option>Personal Fight</option></select><option>Funcional Coletivo</option><option>Boxe Coletivo</option><option>Jiu-Jitsu Coletivo</option>
 <select id="diaAluno"><option>COLETIVA MENSAL</option><option>SEGUNDA</option><option>TERÇA</option><option>QUARTA</option><option>QUINTA</option><option>SEXTA</option></select>
-<input id="horaAluno" placeholder="Horário (ex.: 18:30)" inputmode="numeric">
+<input id="horaAluno" placeholder="Horário ex: 19:30" inputmode="numeric" oninput="let v=this.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+':'+v.slice(2);this.value=v;">
 <button class="primary" onclick="addAluno()">Adicionar aluno</button></div>
 <div class="card"><h3>Como fica</h3><p class="muted">Cada aluno é salvo neste aparelho com modalidade, dia e horário. Você pode excluir quando quiser.</p></div>
 <div id="lista"></div>
